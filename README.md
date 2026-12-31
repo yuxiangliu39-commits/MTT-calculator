@@ -8,4 +8,4 @@
 - 獎金表依 APT Championship Taipei 2026 賽果還原，附 180 場賽果對照
 - 場次資料只存在使用者自己的瀏覽器
 
-所有程式都在 `index.html`。
+所有程式都在 `index.html`，其餘是 Logo 與圖示圖檔。

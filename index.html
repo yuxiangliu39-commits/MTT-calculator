@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>錦標賽獎池計算機</title>
-<meta name="claude:search" content="撲克錦標賽獎池與獎金分配計算機。輸入買入、人次與保證獎池，立即算出 ITM 人數、各名次獎金、店家補貼與技術獎池（神秘賞金、人頭賞金）發放，獎金表可選 APT 台北 2026 原版或三種原有曲線，附 180 場 APT 賽果對照，並可比較不同人次、儲存場次、複製公告文字。深綠牌桌頂欄，名次獎金以籌碼疊高低呈現。Poker tournament payout calculator, prize pool, guarantee, overlay, bounty.">
-<meta name="theme-color" content="#14493d">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%2317604f'/%3E%3Ccircle cx='32' cy='32' r='25' fill='none' stroke='%23fff3cf' stroke-width='10' stroke-dasharray='13.1 13.1'/%3E%3Ccircle cx='32' cy='32' r='16' fill='%23f3c969'/%3E%3C/svg%3E">
+<meta name="claude:search" content="撲克錦標賽獎池與獎金分配計算機。輸入買入、人次與保證獎池，立即算出 ITM 人數、各名次獎金、店家補貼與技術獎池（神秘賞金、人頭賞金）發放，獎金表可選 APT 台北 2026 原版或三種原有曲線，附 180 場 APT 賽果對照，並可比較不同人次、儲存場次、複製公告文字。酒紅牌桌頂欄與 UT Poker 盾徽，名次獎金以籌碼疊高低呈現。Poker tournament payout calculator, prize pool, guarantee, overlay, bounty.">
+<meta name="theme-color" content="#6e1427">
+<link rel="icon" href="favicon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#edf1eb,#0c1412);--card:light-dark(#fff,#15201c);--ink:light-dark(#142b25,#eaf2ee);--mute:light-dark(#566a63,#9bb0a8);--line:light-dark(#e2e8e1,#263530);--field:light-dark(#f3f6f1,#1d2a26);--edge:light-dark(#c3cfc8,#3d514a);--main:light-dark(#17604f,#2f8a74);--onmain:#fff;--link:light-dark(#17604f,#86d1bd);--tint:light-dark(#e2f0ea,#1b332c);--sub:light-dark(#e07f4a,#e8925c);--bad:light-dark(#ab3524,#ffa08d);--badbg:light-dark(#fdece5,#38201a);--gold:#f3c969;--goldbg:light-dark(#fdf3d8,#332b17);--on:#f6fbf8;--soft:#b9d8cd;--shade:light-dark(0 1px 2px #142b2512,0 1px 2px #0006),light-dark(0 10px 30px -12px #142b2530,0 12px 30px -12px #000a);--num:"Barlow Semi Condensed","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+:root{color-scheme:light dark;--bg:light-dark(#f4eeeb,#140b0d);--card:light-dark(#fff,#211417);--ink:light-dark(#2c1319,#f6ece9);--mute:light-dark(#735b5e,#b8a0a1);--line:light-dark(#ece1de,#382529);--field:light-dark(#f8f3f0,#2c1c20);--edge:light-dark(#d6c4c1,#5a4045);--main:light-dark(#86192f,#a22f46);--onmain:#fff;--link:light-dark(#86192f,#f0a9ae);--tint:light-dark(#f7e6e4,#38202a);--sub:light-dark(#d9a13f,#e0ae55);--bad:light-dark(#b0400f,#ffab7d);--badbg:light-dark(#fdeadb,#3c2414);--gold:#f1cd86;--goldbg:light-dark(#fbf0d9,#3a2a17);--on:#fff8f3;--soft:#eac6c3;--shade:light-dark(0 1px 2px #2c131912,0 1px 2px #0006),light-dark(0 10px 30px -12px #2c131930,0 12px 30px -12px #000a);--num:"Barlow Semi Condensed","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
@@ -15,21 +15,23 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans TC
 h1{font-size:clamp(28px,3.4vw,36px);line-height:1.1;font-weight:900;margin:0;letter-spacing:.01em}
 h2{font-size:17px;margin:0 0 12px}
 input,select,button{font:inherit;color:inherit;min-height:44px;border-radius:10px;transition:background-color .15s,border-color .15s}
-select{appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%2380988f' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E")!important;background-repeat:no-repeat!important;background-position:right 14px center!important;padding-right:34px!important}
+select{appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23a58a8c' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E")!important;background-repeat:no-repeat!important;background-position:right 14px center!important;padding-right:34px!important}
 button{cursor:pointer}
 :focus-visible{outline:3px solid var(--sub);outline-offset:2px}
 .wrap{max-width:1240px;margin:auto;padding-inline:max(16px,3vw)}
 
 /* 牌桌 */
-.felt{position:relative;overflow:hidden;color:var(--on);padding-top:22px;background:radial-gradient(90% 120% at 62% 30%,#237361,#14493d 55%,#0c3029);border-bottom:12px solid #2a1b15;box-shadow:inset 0 -3px 0 #0004}
+.felt{position:relative;overflow:hidden;color:var(--on);padding-top:22px;background:radial-gradient(90% 120% at 62% 30%,#a02a42,#6e1427 55%,#470a17);border-bottom:12px solid #241512;box-shadow:inset 0 -3px 0 #0004}
 .felt::before{content:"";position:absolute;left:50%;top:92px;width:max(1180px,112vw);height:560px;transform:translateX(-50%);border:2px solid #ffffff1c;border-radius:50%;pointer-events:none}
 .felt .wrap{position:relative}
 .top{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:end;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:18px}.brand img{width:92px;height:auto;flex:none;filter:drop-shadow(0 6px 10px #0007)}
+.chart{position:relative}.print{position:absolute;right:16%;top:-26px;height:250px;width:auto;opacity:.2;mix-blend-mode:luminosity;pointer-events:none}.cols{position:relative}
 .top p{margin:6px 0 0;font-size:14px;color:var(--soft)}
 .sv{display:flex;flex-wrap:wrap;gap:8px;align-items:end;flex:0 1 580px}
 .sv label{flex:1 1 140px;font-size:13px;color:var(--soft)}
 .sv input,.sv select{display:block;width:100%;margin-top:4px;padding:0 12px;background-color:#0002;border:1px solid #ffffff38;color:var(--on)}
-.sv option{color:#142b25;background:#fff}.sv input::placeholder{color:var(--soft)}
+.sv option{color:#2c1319;background:#fff}.sv input::placeholder{color:var(--soft)}
 .sv button{background:#ffffff1a;border:1px solid transparent;padding:0 16px;font-weight:500}
 .sv button:hover{background:#ffffff30}
 .hero{display:grid;grid-template-columns:minmax(0,330px) minmax(0,1fr);gap:20px 48px;align-items:end;margin-top:30px}
@@ -40,7 +42,7 @@ button{cursor:pointer}
 .fig .ch b{color:var(--gold)}
 /* 籌碼疊 */
 .cols{display:flex;align-items:end;gap:clamp(1px,.55vw,8px);height:270px}
-.cols div{--a:#4fa08c;--b:#2f7766;--c:#d9efe7;flex:1;position:relative;min-height:7px;max-width:62px;border-radius:0 0 50% 50%/0 0 5px 5px;background:linear-gradient(90deg,#0005,#fff2 24%,#0000 55%,#0006),repeating-linear-gradient(0deg,#0006 0 1.5px,#0000 1.5px 9px),linear-gradient(90deg,var(--a) 34%,var(--c) 34% 66%,var(--a) 66%);box-shadow:0 5px 7px -2px #0007}
+.cols div{--a:#d58a8b;--c:#fff0e8;flex:1;position:relative;min-height:7px;max-width:62px;border-radius:0 0 50% 50%/0 0 5px 5px;background:linear-gradient(90deg,#0005,#fff2 24%,#0000 55%,#0006),repeating-linear-gradient(0deg,#0006 0 1.5px,#0000 1.5px 9px),linear-gradient(90deg,var(--a) 34%,var(--c) 34% 66%,var(--a) 66%);box-shadow:0 5px 7px -2px #0007}
 .cols div::before{content:"";position:absolute;inset:-5px 0 auto;height:10px;border-radius:50%;background:radial-gradient(closest-side,var(--c) 0 34%,var(--a) 36% 84%,var(--c) 86%)}
 .cols div:first-child{--a:#e5b04a;--c:#fff3cf}
 .cols div:nth-child(2){--a:#c9d3d0;--c:#fff}
@@ -108,7 +110,7 @@ td.m{font-weight:700;font-size:23px}
 #rows tr:not(.sec):hover td{background:var(--field)}
 /* 名次籌碼 */
 .rk{--a:var(--main);display:inline-grid;place-items:center;width:36px;height:36px;border-radius:50%;font:700 16px/1 var(--num);color:var(--ink);background:var(--field)}
-#rows tr:nth-child(-n+3) .rk{color:#2b1d10;background:radial-gradient(closest-side,var(--c) 0 66%,#0000 67%),repeating-conic-gradient(from -15deg,var(--c) 0 30deg,var(--a) 30deg 60deg);box-shadow:0 2px 4px #0004}
+#rows tr:nth-child(-n+3) .rk{color:#2c1a10;background:radial-gradient(closest-side,var(--c) 0 66%,#0000 67%),repeating-conic-gradient(from -15deg,var(--c) 0 30deg,var(--a) 30deg 60deg);box-shadow:0 2px 4px #0004}
 #rows tr:nth-child(1) .rk{--a:#d79a2b;--c:#ffe7a6}#rows tr:nth-child(2) .rk{--a:#8c9a96;--c:#eef3f1}#rows tr:nth-child(3) .rk{--a:#b5673a;--c:#ffd9bf}
 #rows tr:first-child td,#rows tr:first-child:hover td{background:var(--goldbg);border-color:transparent}#rows tr:first-child td{padding-block:9px}#rows tr:first-child td.m{font-size:29px}#rows tr:first-child td:first-child{border-radius:14px 0 0 14px}#rows tr:first-child td:last-child,#rows tr:first-child td:has(+[hidden]){border-radius:0 14px 14px 0}
 #rows tr:nth-child(2) td{border-color:transparent}
@@ -125,20 +127,20 @@ tfoot tr:first-child td{font-weight:700;border-top:2px solid var(--ink);padding-
 #sc tr.now td,#ap tr.now td{background:var(--tint)}#sc td,#ap td{padding-block:9px}
 .now td:first-child{border-radius:12px 0 0 12px}.now td:last-child{border-radius:0 12px 12px 0}
 .dock{display:none}
-#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#142b25;color:#fff;border-radius:14px;padding:6px 8px 6px 18px;display:flex;gap:14px;align-items:center;z-index:5;white-space:nowrap;box-shadow:0 10px 30px #0006}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#2c1319;color:#fff;border-radius:14px;padding:6px 8px 6px 18px;display:flex;gap:14px;align-items:center;z-index:5;white-space:nowrap;box-shadow:0 10px 30px #0006}
 #toast button{background:none;border:0;color:var(--gold);font-weight:700;padding:0 10px}
-@media(max-width:820px){.app,.hero{grid-template-columns:minmax(0,1fr)}.hero{gap:0;margin-top:22px}.fig{padding-bottom:6px}.cols{height:170px}.app{padding-bottom:104px}
+@media(max-width:820px){.brand{gap:14px}.brand img{width:70px}.print{height:165px;right:10%;top:0}.app,.hero{grid-template-columns:minmax(0,1fr)}.hero{gap:0;margin-top:22px}.fig{padding-bottom:6px}.cols{height:170px}.app{padding-bottom:104px}
 .felt::before{top:210px;height:420px;width:150vw}
-.dock.on{display:flex;position:fixed;inset:auto 0 0;background:#0e362e;color:var(--on);padding:10px 16px;gap:14px;align-items:center;justify-content:space-between;z-index:4;border-radius:18px 18px 0 0;box-shadow:0 -8px 24px #0005}
-.dock span{font-size:13px;color:var(--soft)}.dock b{display:block;font:700 22px/1.1 var(--num)}.dock button{background:var(--gold);color:#2b1d10;border:0;font-weight:700;padding:0 16px}#toast{bottom:86px}}
+.dock.on{display:flex;position:fixed;inset:auto 0 0;background:#560d1d;color:var(--on);padding:10px 16px;gap:14px;align-items:center;justify-content:space-between;z-index:4;border-radius:18px 18px 0 0;box-shadow:0 -8px 24px #0005}
+.dock span{font-size:13px;color:var(--soft)}.dock b{display:block;font:700 22px/1.1 var(--num)}.dock button{background:var(--gold);color:#2c1a10;border:0;font-weight:700;padding:0 16px}#toast{bottom:86px}}
 @media(max-width:480px){#shapes{grid-template-columns:repeat(2,minmax(0,1fr))}#tabs button{font-size:15px;padding-inline:0;white-space:nowrap}.fl label{flex:1 1 120px}.money{grid-template-columns:repeat(2,minmax(0,1fr))}td,th{padding-inline:4px}td input{width:74px;padding:0 6px}.t td input{width:60px}.t td{font-size:16px}.t td.m,#rows .t td.m{font-size:18px}.t #rows tr:first-child td.m{font-size:20px}.t .rk{width:30px;height:30px}#sc td,#ap td{font-size:17px}.sv{display:grid;grid-template-columns:minmax(0,1fr) auto}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style></head><body>
 <div class="felt"><div class="wrap">
-<div class="top"><div><h1>錦標賽獎池計算機</h1><p id="note">目前是範例（150 人次、保證 50 萬），直接改數字即可。</p></div>
+<div class="top"><div class="brand"><img src="logo.webp" width="463" height="520" alt="UT Poker"><div><h1>錦標賽獎池計算機</h1><p id="note">目前是範例（150 人次、保證 50 萬），直接改數字即可。</p></div></div>
 <div class="sv"><label>場次名稱<input id="ename" placeholder="例如 1/22 錦標賽"></label><button id="esave" type="button">儲存場次</button><label>已存場次<select id="elist"></select></label><button id="edel" type="button">刪除</button></div></div>
 <div class="hero"><div class="fig"><div class="lead"><span>ITM 獎池</span><b id="o-pool"></b></div><div class="ch"><span>冠軍獎金</span><b id="o-top"></b></div><div><span>最低獎金</span><b id="o-min"></b></div></div>
-<div class="chart"><div class="cols" id="cols" role="img" aria-label="各名次獎金柱狀圖"></div><div class="axis"><span>第 1 名</span><span id="axn"></span></div></div></div>
+<div class="chart"><img class="print" src="logo.webp" alt=""><div class="cols" id="cols" role="img" aria-label="各名次獎金柱狀圖"></div><div class="axis"><span>第 1 名</span><span id="axn"></span></div></div></div>
 </div></div>
 <main class="wrap app">
 <form class="form" id="form" autocomplete="off">
