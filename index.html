@@ -181,7 +181,7 @@ legend,.shape h2{font-family:"Noto Serif TC","Songti TC","PMingLiU",serif;font-w
 <fieldset><legend>每次買入</legend><div class="row"><label>報名費（進獎池）<input id="pool" data-n inputmode="numeric"></label><label class="bo">技術獎池<input id="tech" data-n inputmode="numeric"></label><label>行政費<input id="fee" data-n inputmode="numeric"></label><p class="hint" id="buytxt"></p></div></fieldset>
 <fieldset><legend>保證獎池</legend><div class="row"><label>保證總獎池<input id="gtd" data-n inputmode="numeric" placeholder="無"></label><label class="bo">其中技術獎池<input id="gtdb" data-n inputmode="numeric"></label></div>
 <p class="note bo">過保看兩個獎池的總收入；一池不足時，先用另一池多收的補，再由店家補。</p></fieldset>
-<details id="more"><summary>保證冠軍、提撥與進位</summary><div class="row"><label>冠軍至少拿<input id="champ" data-n inputmode="numeric" placeholder="無"></label><label>不足時<select id="cmode"><option value="house">店家補差額</option><option value="take">其他名次勻出</option></select></label><label>從 ITM 獎池提撥<input id="extra" data-n inputmode="numeric" placeholder="0"></label><label>獎金進位單位<select id="unit"><option>100</option><option>500</option><option>1000</option></select></label></div></details>
+<details id="more"><summary>保證冠軍、提撥與進位</summary><div class="row"><label style="grid-column:1/-1">冠軍至少拿（不足時由其他名次勻出）<input id="champ" data-n inputmode="numeric" placeholder="無"></label><label>從 ITM 獎池提撥<input id="extra" data-n inputmode="numeric" placeholder="0"></label><label>獎金進位單位<select id="unit"><option>100</option><option>500</option><option>1000</option></select></label></div></details>
 <button type="button" id="reset" class="ghost">還原範例</button>
 </form>
 <div class="res" id="res">
@@ -489,8 +489,8 @@ function calc(s){
   return{E,buy,gotI,gotB,gI,gB,finI,finB,top:top+res.add,add:res.add,cbad:res.bad,S:res.S,champ,w:share(n),need,admin:v('fee')*E,extra,net,want,n,prizes,min,mult:buy?min/buy:0,goal,fit,G};
 }
 /*END*/
-const $=i=>document.getElementById(i),all=q=>document.querySelectorAll(q),F=['itm','places','pool','tech','fee','entries','gtd','gtdb','champ','cmode','extra','unit','tmode','head'],KEY='payout-calc-v2',EKEY='payout-events-v1';
-const D={type:'bounty',itm:'10',places:'',pct:'',pool:'1500',tech:'1000',fee:'500',entries:'150',gtd:'500000',gtdb:'200000',gmode:'merge',champ:'',cmode:'house',adj:{},shape:'apt',v:2,extra:'',unit:'100',tmode:'env',head:'',tix:false,t:{},view:'rank',env:[[60000,1],[20000,3],[10000,4],[8000,2],[5000,2],[4000,1],[2000,5]]};
+const $=i=>document.getElementById(i),all=q=>document.querySelectorAll(q),F=['itm','places','pool','tech','fee','entries','gtd','gtdb','champ','extra','unit','tmode','head'],KEY='payout-calc-v2',EKEY='payout-events-v1';
+const D={type:'bounty',itm:'10',places:'',pct:'',pool:'1500',tech:'1000',fee:'500',entries:'150',gtd:'500000',gtdb:'200000',gmode:'merge',champ:'',cmode:'take',adj:{},shape:'apt',v:2,extra:'',unit:'100',tmode:'env',head:'',tix:false,t:{},view:'rank',env:[[60000,1],[20000,3],[10000,4],[8000,2],[5000,2],[4000,1],[2000,5]]};
 const clone=o=>JSON.parse(JSON.stringify(o)),esc=x=>String(x).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const m=x=>(Math.round(x)||0).toLocaleString('en-US'),neg=x=>x<0?'−'+m(-x):m(x);
 const show=x=>String(x??'').trim()===''||!Number.isFinite(+x)?'':Math.trunc(+x).toLocaleString('en-US');
@@ -534,7 +534,7 @@ function draw(keep){keep=keep===true;
     if(!tb&&r.want>50)g.push(['bad',`算出的 ITM 是 ${r.want} 人，比例表最多 50 人，先以 50 人計算。`]);
     if(r.S!==1e4)g.push(['bad',`比例合計 ${(r.S/100).toFixed(2)}%，${r.S<1e4?'還差':'超出'} ${(Math.abs(1e4-r.S)/100).toFixed(2)}%。`,'fix','其餘名次自動補齊']);
     if(r.cbad)g.push(['bad','保證冠軍已達或超過整個 ITM 獎池，無法從其他名次勻出。']);
-    else if(r.champ)g.push(['',r.add?`保證冠軍 ${m(r.champ)}，店家另補 ${m(r.add)}。`:P[0]===r.champ&&s.cmode==='take'?`保證冠軍 ${m(r.champ)}，差額已由第 2 名以後按比例分攤。`:`冠軍獎金 ${m(P[0])}，已達保證 ${m(r.champ)}。`]);
+    else if(r.champ)g.push(['',P[0]===r.champ?`保證冠軍 ${m(r.champ)}，差額已由第 2 名以後按比例分攤。`:`冠軍獎金 ${m(P[0])}，已達保證 ${m(r.champ)}。`]);
     const up=P.findIndex((p,i)=>i&&p>P[i-1]);if(up>0)g.push(['bad',`第 ${up+1} 名獎金高於第 ${up} 名，請檢查比例。`]);
     if(r.buy){const x=`最低獎金是總買入 ${m(r.buy)} 的 ${r.mult.toFixed(2)} 倍`;
       if(r.min>=r.goal*r.buy)g.push(['',`${x}，達到${b?'賞金賽':'一般賽'}檢查線 ${r.goal} 倍。`]);
@@ -608,9 +608,9 @@ $('copy').addEventListener('click',e=>{
   copy(e.target,[...(name?[name]:[]),`總人次 ${r.E}｜ITM ${r.n} 人`,`ITM 獎池 ${m(r.net+r.add)}`,...(r.champ&&!r.cbad?[`保證冠軍 ${m(r.champ)}`]:[]),...(s.type==='bounty'?[`技術獎池 ${m(r.finB)}`]:[]),'',...L,...(s.type!=='bounty'?[]:s.tmode==='env'?['',`神秘賞金 ${envCnt()} 封`,...s.env.filter(x=>+x[0]&&+x[1]).map(([x,c])=>`${m(+x)} × ${c}`)]:['',`人頭賞金每顆 ${m(each())}`])].join('\n'))});
 $('copyx').addEventListener('click',e=>copy(e.target,[['名次','比例','獎金','票券','現金'],...r.prizes.map((p,i)=>{const t=s.tix?tick(i):0;return[i+1,(r.w[i]/100).toFixed(2)+'%',p,t,p-t]})].map(x=>x.join('\t')).join('\n')));
 $('jump').addEventListener('click',()=>$('tabs').scrollIntoView({behavior:'smooth',block:'start'}));
-const load=o=>{if(o&&typeof o==='object'){for(const k of F)if(typeof o[k]==='string')s[k]=o[k];if(o.type==='normal'||o.type==='bounty')s.type=o.type;s.shape=SH.some(q=>q[0]===o.shape)?o.shape:o.shape==='ut'?'apt':'std';s.gmode='merge';s.pct=typeof o.pct==='string'?o.pct:'';s.tix=!!o.tix;if(['rank','tech','scene','apt'].includes(o.view))s.view=o.view;s.adj={};if(o.shape!=='ut'&&o.adj&&typeof o.adj==='object')for(const k in o.adj){const a=o.adj[k];if(base(+k,s.shape)&&a&&Array.isArray(a.p)&&a.p.length===+k&&a.p.every(Number.isFinite)&&Array.isArray(a.l))s.adj[k]=a}if(Array.isArray(o.env))s.env=o.env.filter(Array.isArray).map(x=>[x[0],x[1]]);if(o.t&&typeof o.t==='object')s.t=o.t}};
+const load=o=>{if(o&&typeof o==='object'){for(const k of F)if(typeof o[k]==='string')s[k]=o[k];if(o.type==='normal'||o.type==='bounty')s.type=o.type;s.shape=SH.some(q=>q[0]===o.shape)?o.shape:o.shape==='ut'?'apt':'std';s.gmode='merge';s.cmode='take';s.pct=typeof o.pct==='string'?o.pct:'';s.tix=!!o.tix;if(['rank','tech','scene','apt'].includes(o.view))s.view=o.view;s.adj={};if(o.shape!=='ut'&&o.adj&&typeof o.adj==='object')for(const k in o.adj){const a=o.adj[k];if(base(+k,s.shape)&&a&&Array.isArray(a.p)&&a.p.length===+k&&a.p.every(Number.isFinite)&&Array.isArray(a.l))s.adj[k]=a}if(Array.isArray(o.env))s.env=o.env.filter(Array.isArray).map(x=>[x[0],x[1]]);if(o.t&&typeof o.t==='object')s.t=o.t}};
 const start=h=>{try{const o=JSON.parse(localStorage.getItem(EKEY));if(o&&typeof o==='object')ev=o}catch(e){}
-  try{const o=JSON.parse(localStorage.getItem(KEY)),z=x=>JSON.stringify({...x,view:'',shape:'',pct:'',gmode:'',v:0});if(o&&(o.v===2||z(o)!==z(D)))load(o)}catch(e){}
+  try{const o=JSON.parse(localStorage.getItem(KEY)),z=x=>JSON.stringify({...x,view:'',shape:'',pct:'',gmode:'',cmode:'',v:0});if(o&&(o.v===2||z(o)!==z(D)))load(o)}catch(e){}
   if(h&&h.s){load(h.s);$('ename').value=h.name||''}elist(h&&h.list);fill();
   const io=new IntersectionObserver(x=>$('dock').classList.toggle('on',x[0].isIntersecting));io.observe($('form'))};
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({s,name:$('ename').value,list:$('elist').value}));
